@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우의정 홍낙순 사료 인과관계 인터랙티브 그래프</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- D3.js v7 for Interactive Force Graph -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        .node { cursor: pointer; }
+        .link { fill: none; stroke-opacity: 0.6; stroke-width: 2.5px; }
+        .link-label { font-size: 11px; fill: #475569; font-weight: 500; }
+        .tooltip { transition: all 0.2s ease; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen p-6 md:p-10">
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Header -->
+        <header class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="bg-indigo-500/20 text-indigo-400 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider border border-indigo-500/30">조선왕조실록 인과관계 분석</span>
+                <h1 class="text-2xl md:text-3xl font-bold text-white mt-2">우의정 홍낙순 인사 파동 인과 네트워크</h1>
+                <p class="text-slate-400 text-sm mt-1">원인에서 결과로 이어지는 연쇄적 사건 흐름을 인터랙티브 그래프로 탐색하세요.</p>
+            </div>
+            <!-- Controls -->
+            <div class="flex gap-2">
+                <button id="btn-play" onclick="highlightNextStep()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-lg shadow-indigo-600/20">
+                    ▶ 다음 단계 재생
+                </button>
+                <button id="btn-reset" onclick="resetGraph()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold transition">
+                    🔄 전체 보기 (초기화)
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace (Graph & Details) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- D3 Network Graph Area (2 Cols) -->
+            <div class="lg:col-
